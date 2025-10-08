@@ -1,0 +1,317 @@
+/* Basic Reset & Font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* App Layout using Flexbox */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #fff; /* White background for the container */
+    max-width: 1400px; /* Max width */
+    margin: 20px auto; /* Center the container */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    border-radius: 10px; /* Rounded corners */
+    overflow: hidden; /* Keep corners rounded */
+}
+
+/* Sidebar Styling (Form Area) */
+.sidebar {
+    width: 300px; /* Fixed width for sidebar */
+    background-color: #1e293b; /* Dark blue-gray background */
+    color: #e2e8f0; /* Light text color */
+    padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    margin-bottom: 25px;
+    color: #fff;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Main Content Styling */
+.main-content {
+    flex-grow: 1; /* Takes remaining space */
+    padding: 30px 40px;
+    background-color: #ffffff; /* White content area */
+    overflow-y: auto; /* Allow scrolling if content overflows */
+}
+
+h1 {
+    color: #1e293b; /* Dark color for main heading */
+    margin-bottom: 30px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+/* Form Styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.9em;
+    color: #94a3b8; /* Lighter label color */
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="date"],
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #475569; /* Darker border */
+    border-radius: 5px;
+    background-color: #334155; /* Dark input background */
+    color: #e2e8f0; /* Light input text */
+    font-size: 1em;
+}
+
+.form-group input::placeholder {
+    color: #64748b;
+}
+
+.form-group select {
+     appearance: none; /* Remove default arrow */
+     background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2394a3b8%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+     background-repeat: no-repeat;
+     background-position: right 10px top 50%;
+     background-size: 10px auto;
+     padding-right: 30px; /* Make space for arrow */
+}
+.form-group input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(60%) sepia(10%) saturate(400%) hue-rotate(180deg); /* Style date picker icon */
+}
+
+
+/* Button Styling */
+.btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.btn-primary {
+    background-color: #3b82f6; /* Blue */
+    color: white;
+    width: 100%;
+    margin-top: 10px; /* Space above button */
+}
+
+.btn-primary:hover {
+    background-color: #2563eb;
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-danger {
+    background-color: #ef4444; /* Red */
+    color: white;
+    font-size: 0.8em;
+    padding: 5px 10px;
+}
+
+.btn-danger:hover {
+    background-color: #dc2626;
+}
+
+.btn-secondary {
+    background-color: #64748b; /* Gray */
+    color: white;
+}
+.btn-secondary:hover {
+    background-color: #475569;
+}
+.btn-small {
+    font-size: 0.8em;
+    padding: 5px 10px;
+    margin-left: 5px; /* Space next to date input */
+}
+
+/* Filter Section Styling */
+.filters {
+    background-color: #f8fafc; /* Slightly off-white background */
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border: 1px solid #e2e8f0;
+}
+
+.filters h2 {
+    margin-bottom: 15px;
+    font-size: 1.2em;
+    color: #334155;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 20px; /* Space between filter elements */
+    align-items: flex-end; /* Align items at the bottom */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.filter-controls .form-group {
+    margin-bottom: 0; /* Remove default bottom margin */
+    flex: 1; /* Allow elements to grow */
+    min-width: 200px; /* Minimum width before wrapping */
+}
+
+/* Filter inputs use main content styles */
+.filter-controls .form-group label {
+    color: #475569; /* Slightly darker label */
+}
+.filter-controls .form-group input,
+.filter-controls .form-group select {
+    background-color: #fff; /* White background for filter inputs */
+    border: 1px solid #cbd5e1;
+    color: #334155;
+}
+.filter-controls .form-group select {
+    background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%2364748b%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E');
+}
+.filter-controls .form-group input[type="date"]::-webkit-calendar-picker-indicator {
+     filter: invert(40%) sepia(10%) saturate(500%) hue-rotate(180deg);
+}
+
+
+/* Expense List Section */
+.expense-list-section h2 {
+     font-size: 1.2em;
+     color: #334155;
+     margin-bottom: 10px;
+}
+
+.summary {
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #1e293b;
+    font-size: 1.1em;
+}
+
+.table-container {
+    overflow-x: auto; /* Allows table to scroll horizontally if needed */
+}
+
+#expense-table {
+    width: 100%;
+    border-collapse: collapse; /* Remove gaps between cells */
+    margin-top: 15px;
+}
+
+#expense-table th,
+#expense-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0; /* Light border between rows */
+}
+
+#expense-table th {
+    background-color: #f8fafc; /* Very light gray for header */
+    font-weight: 600;
+    color: #475569;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+#expense-table tbody tr:hover {
+    background-color: #f1f5f9; /* Light hover effect */
+}
+
+#expense-table td {
+    font-size: 0.95em;
+    color: #334155;
+}
+
+#expense-table td:nth-child(3) { /* Amount column */
+    font-weight: 500;
+    color: #dc2626; /* Red for expense amount */
+    white-space: nowrap; /* Prevent amount wrapping */
+}
+#expense-table td:nth-child(3)::before {
+    content: "$"; /* Add dollar sign */
+    margin-right: 2px;
+}
+
+#expense-table td:nth-child(5) { /* Action column */
+    text-align: center;
+}
+
+/* Utility Classes */
+.hidden {
+    display: none;
+}
+#no-expenses {
+    text-align: center;
+    margin-top: 20px;
+    color: #64748b;
+}
+
+/* Responsive adjustments (Example) */
+@media (max-width: 992px) {
+    .app-container {
+        flex-direction: column; /* Stack sidebar and main content */
+        margin: 0;
+        border-radius: 0;
+        min-height: 100vh;
+    }
+
+    .sidebar {
+        width: 100%; /* Full width */
+        max-height: 50vh; /* Limit height */
+        overflow-y: auto; /* Allow scrolling in sidebar */
+        border-bottom: 3px solid #334155; /* Separator */
+    }
+
+    .main-content {
+        padding: 20px; /* Reduce padding */
+    }
+     .filter-controls {
+        flex-direction: column; /* Stack filters vertically */
+        gap: 15px;
+        align-items: stretch; /* Make items full width */
+    }
+     .filter-controls .form-group {
+        min-width: unset; /* Remove min-width */
+    }
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.8em;
+    }
+    .sidebar {
+         padding: 20px 15px;
+    }
+    .main-content {
+         padding: 20px 15px;
+    }
+    #expense-table th,
+    #expense-table td {
+        padding: 10px 8px;
+        font-size: 0.9em;
+    }
+    #expense-table td:nth-child(5) { /* Action column */
+        white-space: nowrap;
+    }
+}
